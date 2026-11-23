@@ -9,6 +9,8 @@ kysyin että mitenkä saan tyylejä muutettua tosta sivusta ja se neuvoi mua mit
 kysyin että mitenkä saan noi värit tonne sivulle ja se antoi mulle oikeat värikoodit mitä vaadittu
 kysytty apua app.js scriptin tekemisessä ja neuvoi kuinka mun kannattaisi tehdä se.
 kysyin apua miten saan poistettua vahingos kloonatun kansion githubiin. Meni ihan sekasin kun rupesin windows pöytäkoneella tekemään ja ennen tehnyt vain mun macbookilla.
+Kysytty neuvoa ton popover jutun kanssa että miten mun kannattaisi se tehdä.
+
 ## Mitä oli väärin?
 Aluksi se ei tiennyt että mulla oli eri tiedostoja mun web kansios ja github kansios niin siks meni sekaasin
 
