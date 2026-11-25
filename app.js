@@ -81,7 +81,7 @@ function createCourseCard(course) {
   return article;
 }
 
-// --- 1. Kurssien haku ja suodatus (listing.html) ---
+
 const filterButtons = document.querySelectorAll('[data-filter]');
 const courseList = document.querySelector('#course-list');
 const courseStatus = document.querySelector('#course-status');
@@ -174,7 +174,7 @@ if (courseList) {
   loadCourses();
 }
 
-// --- 2. Asiakkaan tiedot ja aukioloajat (contact.html) ---
+
 const customerInfo = document.querySelector('#customer-info');
 const customerStatus = document.querySelector('#customer-status');
 
@@ -244,7 +244,7 @@ if (customerInfo) {
   loadCustomer();
 }
 
-// --- 3. Ilmoittautumislomake (contact.html) ---
+
 const signupForm = document.querySelector('#signup-form');
 const formStatus = document.querySelector('#form-status');
 const DRAFT_KEY = 'ajokaista-signup-draft';
