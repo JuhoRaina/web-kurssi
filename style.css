@@ -194,3 +194,11 @@ select {
   margin-top: 1rem;
   font-weight: 600;
 }
+[aria-busy="true"] {
+  opacity: 0.6;
+}
+
+.status-error {
+  color: var(--error);
+  font-weight: 600;
+}
