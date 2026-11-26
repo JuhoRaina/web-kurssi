@@ -14,4 +14,4 @@ kysytty miten saan tehtyä tollee että saan ladattua rajapinnasta noi kurssit
 pyysin apua miten saan ton yhteystietojen haun tonne.
 ## Mitä oli väärin?
 Aluksi se ei tiennyt että mulla oli eri tiedostoja mun web kansios ja github kansios niin siks meni sekaasin
-
+En oo nyt nähny että olis ollu mitään virheitä missä oon kysyny. Gemini ollut yllättävän hyvä avun antamisessa

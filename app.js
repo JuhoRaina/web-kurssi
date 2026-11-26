@@ -63,7 +63,7 @@ function createCourseCard(course) {
 
 if (typeof course.price === 'number') {
   const priceEl = document.createElement('p');
-  const absurdPrice = course.price * 100;
+  const absurdPrice = course.price * 80;
   priceEl.textContent = `Hinta: ${absurdPrice.toLocaleString('fi-FI')} €`;
   article.append(priceEl);
 }
