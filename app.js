@@ -61,11 +61,12 @@ function createCourseCard(course) {
   }
   article.append(seatsEl);
 
-  if (typeof course.price === 'number') {
-    const priceEl = document.createElement('p');
-    priceEl.textContent = `Hinta: ${course.price.toLocaleString('fi-FI')} €`;
-    article.append(priceEl);
-  }
+if (typeof course.price === 'number') {
+  const priceEl = document.createElement('p');
+  const absurdPrice = course.price * 100;
+  priceEl.textContent = `Hinta: ${absurdPrice.toLocaleString('fi-FI')} €`;
+  article.append(priceEl);
+}
 
   if (course.theory_in_english) {
     const engEl = document.createElement('p');
