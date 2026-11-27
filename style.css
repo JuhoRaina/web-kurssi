@@ -5,6 +5,7 @@
     --accent: #267584;
     --card-bg: #ffffff;
     --border: #d8d3c8;
+    --error: #b91c1c;
     --font-base: system-ui, -apple-system, sans-serif;
     --space: 1rem;
 }
@@ -16,6 +17,7 @@
         --accent: #5bc0d4;
         --card-bg: #202628;
         --border: #364043;
+        --error: #ff8a80;
     }
 }
 *, *::before, *::after {
