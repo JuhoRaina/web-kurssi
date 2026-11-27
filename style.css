@@ -2,7 +2,7 @@
     color-scheme: light dark;
     --bg: #fdfaf2;
     --text: #262626;
-    --accent: #2a7f8f;
+    --accent: #267584;
     --card-bg: #ffffff;
     --border: #d8d3c8;
     --font-base: system-ui, -apple-system, sans-serif;
@@ -201,4 +201,22 @@ select {
 .status-error {
   color: var(--error);
   font-weight: 600;
+}
+[popover] {
+  background-color: var(--card-bg, var(--bg));
+  color: var(--text);
+  border: 2px solid var(--accent);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  list-style: none;
+  margin: auto;
+}
+
+[popover] li + li {
+  margin-top: 0.5rem;
+}
+
+.filters button[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--bg);
 }

@@ -10,6 +10,7 @@ kysyin että mitenkä saan noi värit tonne sivulle ja se antoi mulle oikeat vä
 kysytty apua app.js scriptin tekemisessä ja neuvoi kuinka mun kannattaisi tehdä se.
 kysyin apua miten saan poistettua vahingos kloonatun kansion githubiin. Meni ihan sekasin kun rupesin windows pöytäkoneella tekemään ja ennen tehnyt vain mun macbookilla.
 Kysytty neuvoa ton popover jutun kanssa että miten mun kannattaisi se tehdä.
+
 kysytty miten saan tehtyä tollee että saan ladattua rajapinnasta noi kurssit
 pyysin apua miten saan ton yhteystietojen haun tonne.
 ## Mitä oli väärin?
