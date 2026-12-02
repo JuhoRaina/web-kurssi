@@ -82,12 +82,16 @@ if (typeof course.price === 'number') {
   return article;
 }
 
-
+const filtersGroup = document.querySelector('.filters');
 const filterButtons = document.querySelectorAll('[data-filter]');
 const courseList = document.querySelector('#course-list');
 const courseStatus = document.querySelector('#course-status');
 
 if (courseList) {
+  if (filtersGroup) {
+    filtersGroup.hidden = false;
+  }
+
   let currentFilter = localStorage.getItem(FILTER_KEY) || 'all';
 
   const setStatus = (text, isError = false) => {
