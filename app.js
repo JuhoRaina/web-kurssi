@@ -63,8 +63,7 @@ function createCourseCard(course) {
 
 if (typeof course.price === 'number') {
   const priceEl = document.createElement('p');
-  const absurdPrice = course.price * 80;
-  priceEl.textContent = `Hinta: ${absurdPrice.toLocaleString('fi-FI')} €`;
+  priceEl.textContent = `Hinta: ${course.price.toLocaleString('fi-FI')} €`;
   article.append(priceEl);
 }
 
@@ -133,19 +132,23 @@ if (courseList) {
     });
   }
 
-  async function loadCourses() {
+async function loadCourses() {
     courseList.setAttribute('aria-busy', 'true');
     setStatus('Ladataan kursseja…');
 
     try {
       const allItems = [];
-      const firstUrl = new URL(`${API_BASE}/items`);
-      firstUrl.searchParams.set('customer', CUSTOMER_ID);
-      firstUrl.searchParams.set('lang', 'fi');
-      let nextUrl = firstUrl.href;
+      let cursor = null;
 
-      while (nextUrl) {
-        const page = await getWithRetry(nextUrl, (seconds) => {
+      while (true) {
+        const url = new URL(`${API_BASE}/items`);
+        url.searchParams.set('customer', CUSTOMER_ID);
+        url.searchParams.set('lang', 'fi');
+        if (cursor) {
+          url.searchParams.set('cursor', cursor);
+        }
+
+        const page = await getWithRetry(url.href, (seconds) => {
           setStatus(`Palvelin on kiireinen. Yritetään uudelleen ${seconds} s kuluttua…`);
         });
 
@@ -153,7 +156,8 @@ if (courseList) {
           allItems.push(...page.items);
         }
 
-        nextUrl = page.next ? new URL(page.next, nextUrl).href : null;
+        if (!page.next) break;
+        cursor = page.next;
       }
 
       courseList.textContent = '';
@@ -178,7 +182,6 @@ if (courseList) {
 
   loadCourses();
 }
-
 
 const customerInfo = document.querySelector('#customer-info');
 const customerStatus = document.querySelector('#customer-status');

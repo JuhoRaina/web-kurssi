@@ -10,7 +10,7 @@
   <meta property="og:description" content="Tulevat henkilöauto-, moottoripyörä- ja traktorikurssit Alajärvellä vapaine paikkoineen.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://juhoraina.github.io/web-kurssi/listing.html">
-  <meta property="og:image" content="https://juhoraina.github.io/web-kurssi/images/share.png">
+  <meta property="og:image" content="https://juhoraina.github.io/web-kurssi/share.png">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
@@ -28,12 +28,15 @@
   </header>
 
 <main>
-<div class="filters" role="group" aria-label="Suodata kurssit korttiluokan mukaan" hidden>
-    <button type="button" data-filter="all" aria-pressed="true">Kaikki</button>
-    <button type="button" data-filter="B" aria-pressed="false">B-kortti (Auto)</button>
-    <button type="button" data-filter="A" aria-pressed="false">A-kortti (Moottoripyörä)</button>
-    <button type="button" data-filter="T" aria-pressed="false">T-kortti (Traktori)</button>
-  </div>
+    <h1>Tulevat kurssit</h1>
+    <p>Järjestämme B-, A- ja T-korttikursseja Alajärvellä noin kerran kuussa.</p>
+
+    <div class="filters" role="group" aria-label="Suodata kurssit korttiluokan mukaan" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">Kaikki</button>
+      <button type="button" data-filter="B" aria-pressed="false">B-kortti (Auto)</button>
+      <button type="button" data-filter="A" aria-pressed="false">A-kortti (Moottoripyörä)</button>
+      <button type="button" data-filter="T" aria-pressed="false">T-kortti (Traktori)</button>
+    </div>
 
   <p id="course-status" role="status"></p>
 
