@@ -1,4 +1,4 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://juhoraina.github.io/web-kurssi/sitemap.xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#267584" />
+  <text x="32" y="45" font-family="system-ui, sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#fdfaf2">A</text>
+</svg>
