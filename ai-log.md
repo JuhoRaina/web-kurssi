@@ -13,6 +13,7 @@ Kysytty neuvoa ton popover jutun kanssa että miten mun kannattaisi se tehdä.
 kysytty neuvoa E5 tehtävän kanssa että miten saan macilla katottua ton suorituskyky mittauksen ja sitten miten saan ton varasisällön tehtyä.
 kysytty miten saan tehtyä tollee että saan ladattua rajapinnasta noi kurssit
 pyysin apua miten saan ton yhteystietojen haun tonne.
+generoin tekoälyllä ton jakokuvan
 ## Mitä oli väärin?
 Aluksi se ei tiennyt että mulla oli eri tiedostoja mun web kansios ja github kansios niin siks meni sekaasin
 En oo nyt nähny että olis ollu mitään virheitä missä oon kysyny. Gemini ollut yllättävän hyvä avun antamisessa
