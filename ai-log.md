@@ -14,7 +14,8 @@ kysytty neuvoa E5 tehtävän kanssa että miten saan macilla katottua ton suorit
 kysytty miten saan tehtyä tollee että saan ladattua rajapinnasta noi kurssit
 pyysin apua miten saan ton yhteystietojen haun tonne.
 generoin tekoälyllä ton jakokuvan
+
 ## Mitä oli väärin?
 Aluksi se ei tiennyt että mulla oli eri tiedostoja mun web kansios ja github kansios niin siks meni sekaasin
 En oo nyt nähny että olis ollu mitään virheitä missä oon kysyny. Gemini ollut yllättävän hyvä avun antamisessa
-
+Tekoälyn aiemmin antamassa E4:n kurssihaussa sivutus oli tehty väärin (puuttui cursor-parametri), mikä korjattiin nyt E5:ssä.
