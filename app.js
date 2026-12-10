@@ -393,3 +393,130 @@ if (signupForm) {
   loadDraft();
   updateGuardianRequirement();
 }
+const REVIEWS_FILTER_KEY = 'ajokaista-reviews-top-only';
+const reviewsSection = document.querySelector('#reviews');
+const reviewsList = document.querySelector('#reviews-list');
+const reviewsStatus = document.querySelector('#reviews-status');
+const reviewsTopOnly = document.querySelector('#reviews-top-only');
+
+if (reviewsSection && reviewsList) {
+  const loadTopOnlySetting = () => {
+    try {
+      return localStorage.getItem(REVIEWS_FILTER_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  };
+
+  const saveTopOnlySetting = (enabled) => {
+    try {
+      localStorage.setItem(REVIEWS_FILTER_KEY, String(enabled));
+    } catch {
+      // Ei kaadeta sivua, jos tallennus estyy
+    }
+  };
+
+  const setReviewsStatus = (text, isError = false) => {
+    if (!reviewsStatus) return;
+    reviewsStatus.textContent = text;
+    reviewsStatus.classList.toggle('status-error', isError);
+  };
+
+  const formatStars = (rating) => {
+    const count = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+    return `${'★'.repeat(count)}${'☆'.repeat(5 - count)} (${count}/5)`;
+  };
+
+  const createReviewArticle = (review) => {
+    const article = document.createElement('article');
+    article.dataset.id = String(review.id ?? '');
+    article.dataset.rating = String(review.rating ?? '');
+
+    const ratingEl = document.createElement('p');
+    ratingEl.className = 'review-rating';
+    ratingEl.textContent = formatStars(review.rating);
+    article.append(ratingEl);
+
+    const textEl = document.createElement('p');
+    textEl.className = 'review-text';
+    textEl.textContent = review.text ?? '';
+    article.append(textEl);
+
+    const authorEl = document.createElement('p');
+    authorEl.className = 'review-author';
+    const hasName = typeof review.name === 'string' && review.name.trim() !== '';
+    authorEl.textContent = hasName ? review.name : 'Anonyymi';
+    article.append(authorEl);
+
+    return article;
+  };
+
+  const applyReviewsFilter = () => {
+    const topOnly = Boolean(reviewsTopOnly && reviewsTopOnly.checked);
+    const cards = reviewsList.querySelectorAll('article');
+    if (cards.length === 0) return;
+
+    let visibleCount = 0;
+    for (const card of cards) {
+      const rating = Number(card.dataset.rating);
+      const shouldHide = topOnly && !(rating >= 4);
+      card.hidden = shouldHide;
+      if (!shouldHide) {
+        visibleCount += 1;
+      }
+    }
+
+    if (visibleCount === 0) {
+      setReviewsStatus('Valitulla suodattimella ei löytynyt arvosteluja.');
+    } else {
+      setReviewsStatus('');
+    }
+  };
+
+  if (reviewsTopOnly) {
+    reviewsTopOnly.checked = loadTopOnlySetting();
+    reviewsTopOnly.addEventListener('change', () => {
+      saveTopOnlySetting(reviewsTopOnly.checked);
+      applyReviewsFilter();
+    });
+  }
+
+  async function loadReviews() {
+    reviewsList.setAttribute('aria-busy', 'true');
+    setReviewsStatus('Ladataan arvosteluja…');
+
+    try {
+      const url = new URL(`${API_BASE}/reviews`);
+      url.searchParams.set('customer', CUSTOMER_ID);
+      url.searchParams.set('lang', 'fi');
+
+      const data = await getWithRetry(url.href, (seconds) => {
+        setReviewsStatus(`Palvelin on kiireinen. Yritetään uudelleen ${seconds} s kuluttua…`);
+      });
+
+      const items = Array.isArray(data)
+        ? data
+        : (Array.isArray(data.items) ? data.items : []);
+
+      reviewsList.textContent = '';
+
+      if (items.length === 0) {
+        setReviewsStatus('Ei vielä asiakasarvosteluja.');
+        return;
+      }
+
+      for (const review of items) {
+        reviewsList.append(createReviewArticle(review));
+      }
+
+      applyReviewsFilter();
+    } catch {
+      reviewsList.textContent = '';
+      setReviewsStatus('Arvosteluja ei saatu ladattua juuri nyt. Muu sivusto toimii normaalisti.', true);
+    } finally {
+      reviewsList.removeAttribute('aria-busy');
+    }
+  }
+
+  loadReviews();
+}

@@ -230,3 +230,31 @@ select {
     scroll-behavior: auto !important;
   }
 }
+input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#reviews article {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.5rem;
+  padding: var(--space);
+  margin-top: var(--space);
+}
+
+#reviews .review-rating {
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+}
+
+#reviews .review-text {
+  margin: 0 0 0.5rem;
+}
+
+#reviews .review-author {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
