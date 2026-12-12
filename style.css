@@ -258,3 +258,25 @@ input:focus-visible {
   font-size: 0.9rem;
   opacity: 0.85;
 }
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  background-color: var(--accent);
+  color: var(--bg);
+  padding: 0.5rem 1rem;
+  border-radius: 0.35rem;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus-visible {
+  top: 1rem;
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
