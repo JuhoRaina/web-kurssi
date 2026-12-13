@@ -76,7 +76,9 @@ if (typeof course.price === 'number') {
   const link = document.createElement('a');
   link.href = 'contact.html';
   link.textContent = 'Ilmoittaudu kurssille';
+  link.setAttribute('aria-label', `Ilmoittaudu kurssille: ${course.name ?? 'Kurssi'}`);
   article.append(link);
+
 
   return article;
 }
@@ -434,8 +436,15 @@ if (reviewsSection && reviewsList) {
 
     const ratingEl = document.createElement('p');
     ratingEl.className = 'review-rating';
-    ratingEl.textContent = formatStars(review.rating);
+    const count = Math.max(0, Math.min(5, Math.round(Number(review.rating) || 0)));
+    const starsSpan = document.createElement('span');
+    starsSpan.setAttribute('aria-hidden', 'true');
+    starsSpan.textContent = `${'★'.repeat(count)}${'☆'.repeat(5 - count)} `;
+    const scoreSpan = document.createElement('span');
+    scoreSpan.textContent = `(${count}/5)`;
+    ratingEl.append(starsSpan, scoreSpan);
     article.append(ratingEl);
+
 
     const textEl = document.createElement('p');
     textEl.className = 'review-text';
