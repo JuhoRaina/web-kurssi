@@ -272,6 +272,8 @@ if (signupForm) {
   signupForm.noValidate = true;
 
   const birthdateField = signupForm.querySelector('#birthdate');
+    birthdateField.max = new Date().toISOString().split('T')[0];
+
   const guardianNameField = signupForm.querySelector('#guardian-name');
   const guardianPhoneField = signupForm.querySelector('#guardian-phone');
 
@@ -279,7 +281,9 @@ if (signupForm) {
     if (!dateString) return false;
     const birth = new Date(dateString);
     const today = new Date();
+    if (birth > today) return false;
     let age = today.getFullYear() - birth.getFullYear();
+
     const monthDiff = today.getMonth() - birth.getMonth();
     if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
       age -= 1;
@@ -323,8 +327,12 @@ if (signupForm) {
     if (v.patternMismatch) {
       return 'Käytä vain numeroita, välilyöntejä ja +-merkkiä (7–20 merkkiä).';
     }
+    if (v.rangeOverflow) {
+      return 'Syntymäaika ei voi olla tulevaisuudessa.';
+    }
     return 'Tarkista kentän arvo.';
   };
+
 
   const saveDraft = () => {
     const draft = {};
