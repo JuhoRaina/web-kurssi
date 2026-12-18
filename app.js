@@ -73,14 +73,23 @@ if (typeof course.price === 'number') {
     article.append(engEl);
   }
 
-  const link = document.createElement('a');
-  link.href = 'contact.html';
-  link.textContent = 'Ilmoittaudu kurssille';
-  link.setAttribute('aria-label', `Ilmoittaudu kurssille: ${course.name ?? 'Kurssi'}`);
-  article.append(link);
-
+  const isFull = course.seats_left === 0;
+  if (isFull) {
+    article.classList.add('course-full');
+    const fullNote = document.createElement('p');
+    fullNote.className = 'course-full-note';
+    fullNote.textContent = 'Täynnä – tälle kurssille ei voi ilmoittautua.';
+    article.append(fullNote);
+  } else {
+    const link = document.createElement('a');
+    link.href = 'contact.html';
+    link.textContent = 'Ilmoittaudu kurssille';
+    link.setAttribute('aria-label', `Ilmoittaudu kurssille: ${course.name ?? 'Kurssi'}`);
+    article.append(link);
+  }
 
   return article;
+
 }
 
 const filtersGroup = document.querySelector('.filters');
@@ -528,4 +537,63 @@ if (reviewsSection && reviewsList) {
   }
 
   loadReviews();
+}
+const courseSelect = document.querySelector('#course');
+
+if (courseSelect) {
+  async function loadCourseOptions() {
+    try {
+      const allItems = [];
+      let cursor = null;
+
+      while (true) {
+        const url = new URL(`${API_BASE}/items`);
+        url.searchParams.set('customer', CUSTOMER_ID);
+        url.searchParams.set('lang', 'fi');
+        if (cursor) {
+          url.searchParams.set('cursor', cursor);
+        }
+
+        const page = await getWithRetry(url.href);
+        if (Array.isArray(page.items)) {
+          allItems.push(...page.items);
+        }
+        if (!page.next) break;
+        cursor = page.next;
+      }
+
+      if (allItems.length === 0) return;
+
+      const previousValue = courseSelect.value;
+      courseSelect.textContent = '';
+
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = 'Valitse kurssi';
+      courseSelect.append(placeholder);
+
+      for (const course of allItems) {
+        const isFull = course.seats_left === 0;
+        const labelBase = `${course.name ?? 'Kurssi'} (${formatDate(course.start)})`;
+        const option = document.createElement('option');
+        option.value = labelBase;
+        option.textContent = isFull ? `${labelBase} – Täynnä` : labelBase;
+        if (isFull) {
+          option.disabled = true;
+        }
+        courseSelect.append(option);
+      }
+
+      const matching = [...courseSelect.options].find(
+        (opt) => opt.value === previousValue && !opt.disabled
+      );
+      if (matching) {
+        courseSelect.value = previousValue;
+      }
+    } catch {
+      // Virhetilanteessa pidetään HTML:n staattiset kurssivaihtoehdot
+    }
+  }
+
+  loadCourseOptions();
 }

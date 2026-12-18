@@ -289,3 +289,12 @@ nav a {
   display: inline-block;
   padding: 0.35rem 0;
 }
+#course-list article.course-full {
+  border-left-color: var(--error);
+}
+
+.course-full-note {
+  color: var(--error);
+  font-weight: 600;
+  margin-bottom: 0;
+}
