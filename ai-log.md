@@ -16,6 +16,8 @@ pyysin apua miten saan ton yhteystietojen haun tonne.
 generoin tekoälyllä ton jakokuvan
 Live-tehtävässä pyysin apua asiakasarvostelujen hakemiseen rajapinnasta etusivulle, 4–5 tähden suodatuksen tallentamiseen localStorageen sekä virhe- ja anonyymitilanteiden käsittelyyn.
 E6-tehtävässä pyysin apua saavutettavuustarkistuksen (axe DevTools, näppäimistö, zoom, VoiceOver) vaiheisiin, ohituslinkin ja ruudunlukijaparannusten toteuttamiseen sekä a11y.md-tiedoston ja vertaisraporttien rakenteen muotoiluun omien testihavaintojeni pohjalta.
+Lopullisessa palautuksessa pyysin apua asiakkaan muutospyynnön (täydet kurssit estettyinä listauksessa ja kurssivalikossa) toteuttamiseen, käyttäjätestien pohjalta tehtyihin korjauksiin (yhteystietojen nosto ja tulevaisuuden syntymäajan esto) sekä README.md- ja handover.md-tiedostojen rakenteeseen.
+
 
 ## Mitä oli väärin?
 Aluksi se ei tiennyt että mulla oli eri tiedostoja mun web kansios ja github kansios niin siks meni sekaasin
@@ -23,3 +25,4 @@ En oo nyt nähny että olis ollu mitään virheitä missä oon kysyny. Gemini ol
 Tekoälyn aiemmin antamassa E4:n kurssihaussa sivutus oli tehty väärin (puuttui cursor-parametri), mikä korjattiin nyt E5:ssä.
 Tekoälyn ensimmäisessä live-tehtävän koodissa oli mukana simulate-parametrin käsittely, mikä poistettiin ennen palautusta, ja suodatusehtoa tarkennettiin.
 E6:ssa index.html:ään jäi kopioidessa hetkeksi tupla-header, joka huomattiin tarkistuksessa ja korjattiin ennen palautusta.
+Lopputyövaiheessa tarkistin itse, että alatunniste pysyy identtisenä kaikilla neljällä sivulla ja että uudet JavaScript-muutokset toimivat ilman konsolivirheitä.
